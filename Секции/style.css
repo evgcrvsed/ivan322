@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* ===================== CSS CUSTOM PROPERTIES ===================== */
+:root {
+    /* Цвета */
+    --primary: #f6762c;
+    --bg: #1c1c1c;
+    --text: #ffffff;
+    --text-light: rgba(255, 255, 255, 0.7);
+
+    /* Типографика */
+    --font-family: "Roboto", sans-serif;
+
+    /* Размеры */
+    --container: 1170px;
+    --header-padding: 25px;
+    --border-radius: 5px;
+    --transition: 0.3s ease;
+
+    /* Адаптивные значения */
+    --welcome-title: clamp(42px, 5vw, 58px);
+    --welcome-subtitle: 14px;
+    --welcome-desc: 18px;
+}
+
+/* ===================== BASE STYLES ===================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+p {
+    margin: 0;
+}
+
+p + p {
+    margin-top: 15px;
+}
+
+/* ===================== LAYOUT ===================== */
+.container {
+    box-sizing: border-box;
+
+    max-width: var(--container);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 clamp(15px, 3vw, 40px);
+}
+
+/* ===================== COMPONENTS ===================== */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 165px;
+    height: 50px;
+
+    font-weight: 500;
+    font-size: 16px;
+    text-transform: uppercase;
+
+    background-color: var(--primary);
+    border-radius: var(--border-radius);
+
+    transition: opacity var(--transition);
+}
+
+.btn:hover {
+    opacity: 0.8;
+}
+
+.btn:focus-visible {
+    outline: 3px solid rgba(246, 118, 44, 0.5);
+    outline-offset: 4px;
+}
+
+/* ===================== HEADER ===================== */
+.header {
+    padding: var(--header-padding) 0;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 30px;
+}
+
+.header__nav a {
+    font-size: 14px;
+    opacity: 0.7;
+    transition: opacity var(--transition), color var(--transition);
+}
+
+.header__nav a:hover {
+    opacity: 0.8;
+    color: var(--primary);
+}
+
+.header__nav a.active {
+    opacity: 1;
+    color: var(--primary);
+}
+
+/* ===================== MAIN ===================== */
+.main {
+
+}
+
+/* Приветственная секция */
+.welcome {
+    margin-top: -120px;
+    padding: 240px 0;
+
+    background-image: url("images/welcome-bg.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.welcome__text {
+    width: min(550px, 100%);
+    max-width: 100%;
+}
+
+.welcome__subtitle {
+    text-transform: uppercase;
+    font-size: var(--welcome-subtitle);
+    letter-spacing: 0.1em;
+}
+
+.welcome__title {
+    font-size: var(--welcome-title);
+    line-height: 1.1;
+    margin-top: 0;        /* убираем отрицательный отступ */
+}
+
+.welcome__desc {
+    font-size: var(--welcome-desc);
+    opacity: 0.7;
+    margin: 40px 0;       /* точное значение из оригинала */
+}
+
+
+/* Секция карточек с бургерами */
+.food-list {
+    padding: 100px 0;
+}
+
+.food-list .container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;           /* ← обязательно */
+  gap: 40px 10px;            /* ← отступы как в оригинале */
+}
+.food-list__card {
+    width: 260px;
+    
+    background: #312f30;
+    border-radius: 10px;
+
+    text-align: center;
+
+}
+
+.food-list__img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+}
+
+.food-list__text-wrapper {
+    padding: 30px 20px;
+}
+
+.food-list__title {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.food-list__desc {
+    font-size: 16px;
+    opacity: 0.7;
+}
+
+
+/* Секция бургера одного */
+.order {
+    background-color: #312f30;
+    padding: 60px 0;
+}
+
+.order .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-right: 90px;
+
+}
+
+.order__img {
+    max-width: 470px;
+}
+
+.order__text {
+    max-width: 360px;
+}
+
+.order__title {
+    margin-bottom: 25px;
+    font-size: 44px;
+}
+
+.order__desc {
+    margin-bottom: 15px;
+    opacity: 0.7;
+}
+
+.order__price {
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    color: #f6762c;
+}
+
+.order__price--old {
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration-line: line-through;
+    opacity: 0.5;
+}
+
+.order__price + .order__price--old {
+    margin-left: 3px;
+}
+
+.order__prices {
+    margin-bottom: 10px;
+}
